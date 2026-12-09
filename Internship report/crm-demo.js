@@ -1,0 +1,30 @@
+'use strict';
+(() => {
+ const root=document.querySelector('.system-card');if(!root)return;
+ const $=s=>root.querySelector(s),scene=$('#demo-scene'),play=$('#demo-play');
+ let school='Khordha',index=0,running=false,timer=null;
+ function steps(){const all=[{kind:'form',title:'A parent fills in the enquiry form.',text:'The form collects contact details, a message, and permission to contact the parent.'}];
+ if(school==='Satyanagar')all.push({kind:'forward',title:'Satyanagar sends it to the shared CRM.',text:'Its server checks the request and forwards it to KTGS with server-to-server authentication.'});
+ return all.concat([{kind:'api',title:'The API checks the enquiry.',text:'The server checks the submission source, required fields, contact consent, and submission limits.'},{kind:'database',title:'The enquiry is saved under the right school.',text:'MySQL stores the enquiry with its school ID. The website then receives a confirmation.'},{kind:'dashboard',title:'Staff can find and review the new enquiry.',text:'Authorized staff select the school and see its enquiries in the shared dashboard.'},{kind:'history',title:'The update and its history are saved together.',text:'Demo Staff marks it In progress. A transaction saves the new status and who changed it.'}]);}
+ const bar=t=>`<div class="sim-windowbar"><span>● ● ●</span><b>${t}</b></div>`;
+ function form(){return bar(`${school} · Contact form`)+`<div class="sim-form"><label>PARENT NAME<span>Demo Parent</span></label><label>EMAIL ADDRESS<span>parent@example.com</span></label><label>MESSAGE<span>I’d like to know more about the school.</span></label><small>✓ Contact consent given</small><button type="button" class="sim-submit" id="demo-send">Send sample enquiry <span>→</span></button></div>`;}
+ function processing(forward){return bar(forward?'School connection':'Submission checks')+`<div class="sim-transfer"><div class="sim-endpoint"><span>↗</span><strong>${forward?'Satyanagar server':'Enquiry form'}</strong></div><div class="sim-packet-track"><i></i><i></i><i></i></div><div class="sim-endpoint"><span>✓</span><strong>KTGS API</strong></div></div><div class="sim-checks">${(forward?['Request origin checked','Server authentication attached','Forwarded to the shared API']:['Submission source accepted','Contact details & consent checked','Request and attempt limits checked']).map((s,i)=>`<div style="--delay:${i*.35}s"><span>✓</span>${s}</div>`).join('')}</div>`;}
+ function database(){return bar('MySQL · contact_enquiries')+`<div class="sim-save-icon">✓</div><div class="sim-save-title">Enquiry saved</div><div class="sim-db-row"><span>School</span><strong>KTGS ${school}</strong></div><div class="sim-db-row"><span>Contact</span><strong>Demo Parent</strong></div><div class="sim-db-row"><span>Status</span><b class="sim-badge">New</b></div><div class="sim-receipt">✓ Confirmation returned to the website</div>`;}
+ function dashboard(history){return bar('Staff dashboard · Enquiries')+`<div class="sim-dash-head"><span>KTGS ${school} ⌄</span><b>Demo Staff</b></div><div class="sim-search">⌕ <span>Search enquiries…</span><small>School access checked ✓</small></div><div class="sim-table"><div class="sim-table-head"><span>CONTACT</span><span>STATUS</span></div><div class="sim-table-row"><div><strong>Demo Parent</strong><small>parent@example.com</small></div><b class="sim-badge ${history?'in-progress':''}">${history?'In progress':'New'}</b></div></div>${history?'<div class="sim-history"><div>✓ STATUS & HISTORY SAVED</div><strong>New <span>→</span> In progress</strong><small>Changed by Demo Staff</small><p>Previous status + new status + staff member</p></div>':'<div class="sim-record-message">“I’d like to know more about the school.”</div><button type="button" class="sim-submit" id="demo-status">Mark as In progress <span>→</span></button>'}`;}
+ function render(){const list=steps(),current=list[index];
+ $('#demo-step-label').textContent=`${index+1} / ${list.length}`;$('#demo-step-title').textContent=current.title;$('#demo-step-description').textContent=current.text;$('#demo-progress-fill').style.width=((index+1)/list.length*100)+'%';
+ root.querySelectorAll('[data-stage]').forEach(el=>{const active=el.dataset.stage===(current.kind==='forward'?'api':current.kind==='history'?'dashboard':current.kind);el.classList.toggle('active',active);if(active)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
+ scene.className='demo-scene scene-'+current.kind;
+ scene.innerHTML=current.kind==='form'?form():current.kind==='api'||current.kind==='forward'?processing(current.kind==='forward'):current.kind==='database'?database():dashboard(current.kind==='history');
+ $('#demo-send')?.addEventListener('click',()=>{stop();advance();});$('#demo-status')?.addEventListener('click',()=>{stop();advance();});
+ $('#demo-next').disabled=index===list.length-1;updateControls();
+ }
+ function updateControls(){play.textContent=running?'Ⅱ Pause':index===steps().length-1?'↻ Play again':index===0?'▶ Play demo':'▶ Continue';play.setAttribute('aria-pressed',String(running));root.classList.toggle('demo-running',running);}
+ function stop(){running=false;clearTimeout(timer);timer=null;updateControls();}
+ function advance(){if(index<steps().length-1){index++;render();}if(index===steps().length-1)stop();}
+ function schedule(){timer=setTimeout(()=>{if(!running)return;advance();if(running)schedule();},3400);}
+ play.addEventListener('click',()=>{if(running){stop();return;}if(index===steps().length-1){index=0;render();}running=true;updateControls();schedule();});
+ $('#demo-next').addEventListener('click',()=>{stop();advance();});$('#demo-replay').addEventListener('click',()=>{stop();index=0;render();});
+ root.querySelectorAll('[data-school]').forEach(button=>button.addEventListener('click',()=>{stop();school=button.dataset.school;index=0;root.querySelectorAll('[data-school]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});render();}));
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});render();
+})();
