@@ -439,3 +439,10 @@ window.TRACKER_TASKS = [
     }
 ];
 window.TRACKER_TASKS.push({date: '8-December-26', brand: 'KT Global', description: 'KT Global School Satyanagar admission landing page', status: 'Completed'});
+window.TRACKER_TASKS.push(
+  {date: '9-December-26', brand: 'IIG live work', description: 'Fix the Issues for IIG Live Work (proof check)', status: 'Completed'},
+  {date: '9-December-26', brand: 'KT Global', description: 'Add llms.txt in KTGS Satyanagar', status: 'Completed'},
+  {date: '9-December-26', brand: 'KT Global', description: 'Add recruitment closed on KTGS Khordha & Satyanagar website career pages', status: 'Completed'},
+  {date: '9-December-26', brand: '2050 Rehab Care', description: 'Add the URL to the sitemap on 2050 Rehab Care website', status: 'Completed'},
+  {date: '9-December-26', brand: 'KT Global', description: 'Add header on KTGS Satya Nagar', status: 'Completed'}
+);
