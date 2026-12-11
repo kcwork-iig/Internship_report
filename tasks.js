@@ -446,3 +446,7 @@ window.TRACKER_TASKS.push(
   {date: '9-December-26', brand: '2050 Rehab Care', description: 'Add the URL to the sitemap on 2050 Rehab Care website', status: 'Completed'},
   {date: '9-December-26', brand: 'KT Global', description: 'Add header on KTGS Satya Nagar', status: 'Completed'}
 );
+window.TRACKER_TASKS.push(
+  {date: '10-December-26', brand: 'IIG live work', description: 'IIG Live Work UI/UX fixes', status: 'In Progress'},
+  {date: '10-December-26', brand: 'KT Global', description: 'Add the URL to the KTGS Khordha sitemap', status: 'Completed'}
+);
