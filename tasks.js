@@ -450,6 +450,6 @@ window.TRACKER_TASKS.push(
   {date: '10-December-26', brand: 'IIG live work', description: 'IIG Live Work UI/UX fixes', status: 'In Progress'},
   {date: '10-December-26', brand: 'KT Global', description: 'Add the URL to the KTGS Khordha sitemap', status: 'Completed'},
   {date: '11-December-26', brand: 'IIG live work', description: 'Fix the Issues for IIG Live Work', status: 'Completed'},
-  {date: '12-December-26', brand: 'KT Global', description: 'Staging SEO guard: dynamic noindex, nofollow via Next.js Metadata API', status: 'Completed'},
+  {date: '12-December-26', brand: 'KT Global', description: 'add no index no follow tag in all staging site', status: 'Completed'},
   {date: '12-December-26', brand: '2050 Coffee House', description: 'Developed the 2050 coffee house page', status: 'Completed'}
 );
